@@ -2,8 +2,15 @@ cmake_minimum_required(VERSION 2.8.3)
 project(turtlebot3_qlearning_navigation)
 
 ## Find catkin and any catkin packages
-find_package(catkin REQUIRED COMPONENTS rospy std_msgs )
-
+find_package(catkin REQUIRED COMPONENTS
+  rospy
+  std_msgs
+  geometry_msgs
+  nav_msgs
+  sensor_msgs
+  gazebo_msgs
+  tf
+)
 ## Declare a catkin package
 catkin_package()
 
