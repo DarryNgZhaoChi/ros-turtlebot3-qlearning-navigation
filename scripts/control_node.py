@@ -1,4 +1,5 @@
 #!/usr/bin/env python
+#control_node.py
 import rospy
 from time import time
 from datetime import datetime
@@ -12,10 +13,13 @@ from geometry_msgs.msg import Twist
 from gazebo_msgs.msg import ModelState
 
 
-# Paths for data and modules
-DATA_PATH = os.path.expanduser('~/catkin_ws/src/autonomous-driving-turtlebot-with-reinforcement-learning/Data')
-MODULES_PATH = os.path.expanduser('~/catkin_ws/src/autonomous-driving-turtlebot-with-reinforcement-learning/scripts')
+# Resolve project paths relative to this script
 import sys
+
+PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MODULES_PATH = os.path.dirname(os.path.abspath(__file__))
+DATA_PATH = os.path.join(PROJECT_DIR, 'Data')
+
 sys.path.insert(0, MODULES_PATH)
 
 
@@ -351,9 +355,9 @@ if __name__ == '__main__':
                         t_per_episode = np.append(t_per_episode, ep_time)
 
 
-                        np.savetxt(os.path.join(LOG_FILE_DIR, 'steps_per_episode.csv'), steps_per_episode, delimiter=' , ')
-                        np.savetxt(os.path.join(LOG_FILE_DIR, 'reward_per_episode.csv'), reward_per_episode, delimiter=' , ')
-                        np.savetxt(os.path.join(LOG_FILE_DIR, 't_per_episode.csv'), t_per_episode, delimiter=' , ')
+                        np.savetxt(os.path.join(LOG_FILE_DIR, 'steps_per_episode.csv'), steps_per_episode, delimiter=',')
+                        np.savetxt(os.path.join(LOG_FILE_DIR, 'reward_per_episode.csv'), reward_per_episode, delimiter=',')
+                        np.savetxt(os.path.join(LOG_FILE_DIR, 't_per_episode.csv'), t_per_episode, delimiter=',')
                         with open(os.path.join(LOG_FILE_DIR, 'episode_rewards.txt'), 'a') as f:
                             f.write(f'{ep_steps},{ep_reward}\n')
 

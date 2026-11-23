@@ -19,10 +19,13 @@ import os
 import pickle
 
 
-# Update DATA_PATH to be user-agnostic
-DATA_PATH = os.path.expanduser('~/catkin_ws/src/autonomous-driving-turtlebot-with-reinforcement-learning/Data')
-MODULES_PATH = os.path.expanduser('~/catkin_ws/src/autonomous-driving-turtlebot-with-reinforcement-learning/scripts')
+# Resolve project paths relative to this script
 import sys
+
+PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MODULES_PATH = os.path.dirname(os.path.abspath(__file__))
+DATA_PATH = os.path.join(PROJECT_DIR, 'Data')
+
 sys.path.insert(0, MODULES_PATH)
 
 
@@ -482,14 +485,14 @@ if __name__ == '__main__':
                         # Save data
                         saveQTable(os.path.join(LOG_FILE_DIR, 'Qtable.csv'), Q_table)
                         np.savetxt(os.path.join(LOG_FILE_DIR, 'StateSpace.csv'), state_space, '%d')
-                        np.savetxt(os.path.join(LOG_FILE_DIR, 'steps_per_episode.csv'), steps_per_episode, delimiter=' , ')
-                        np.savetxt(os.path.join(LOG_FILE_DIR, 'reward_per_episode.csv'), reward_per_episode, delimiter=' , ')
-                        np.savetxt(os.path.join(LOG_FILE_DIR, 'T_per_episode.csv'), T_per_episode, delimiter=' , ')
-                        np.savetxt(os.path.join(LOG_FILE_DIR, 'EPSILON_per_episode.csv'), EPSILON_per_episode, delimiter=' , ')
-                        np.savetxt(os.path.join(LOG_FILE_DIR, 'reward_min_per_episode.csv'), reward_min_per_episode, delimiter=' , ')
-                        np.savetxt(os.path.join(LOG_FILE_DIR, 'reward_max_per_episode.csv'), reward_max_per_episode, delimiter=' , ')
-                        np.savetxt(os.path.join(LOG_FILE_DIR, 'reward_avg_per_episode.csv'), reward_avg_per_episode, delimiter=' , ')
-                        np.savetxt(os.path.join(LOG_FILE_DIR, 't_per_episode.csv'), t_per_episode, delimiter=' , ')
+                        np.savetxt(os.path.join(LOG_FILE_DIR, 'steps_per_episode.csv'), steps_per_episode, delimiter=',')
+                        np.savetxt(os.path.join(LOG_FILE_DIR, 'reward_per_episode.csv'), reward_per_episode, delimiter=',')
+                        np.savetxt(os.path.join(LOG_FILE_DIR, 'T_per_episode.csv'), T_per_episode, delimiter=',')
+                        np.savetxt(os.path.join(LOG_FILE_DIR, 'EPSILON_per_episode.csv'), EPSILON_per_episode, delimiter=',')
+                        np.savetxt(os.path.join(LOG_FILE_DIR, 'reward_min_per_episode.csv'), reward_min_per_episode, delimiter=',')
+                        np.savetxt(os.path.join(LOG_FILE_DIR, 'reward_max_per_episode.csv'), reward_max_per_episode, delimiter=',')
+                        np.savetxt(os.path.join(LOG_FILE_DIR, 'reward_avg_per_episode.csv'), reward_avg_per_episode, delimiter=',')
+                        np.savetxt(os.path.join(LOG_FILE_DIR, 't_per_episode.csv'), t_per_episode, delimiter=',')
                         with open(os.path.join(LOG_FILE_DIR, 'episode_rewards.txt'), 'a') as f:
                             f.write(f'{ep_steps},{ep_reward}\n')
                         # Save replay buffer
