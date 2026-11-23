@@ -22,3 +22,10 @@ Thumbs.db
 *.tmp
 *.bak
 Data/
+
+# Include only the pretrained Q-table
+!Data/
+Data/*
+!Data/Log_learning_DarryUltimate/
+Data/Log_learning_DarryUltimate/*
+!Data/Log_learning_DarryUltimate/Qtable.csv
