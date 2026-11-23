@@ -194,12 +194,16 @@ def initParams():
         # Calculate success_count and crash_count from logs if needed
         success_count = 0
         crash_count = 0
-        with open(os.path.join(Q_SOURCE_DIR, 'LogInfo.txt'), 'r') as f:
-            for line in f:
-                if 'GOAL REACHED' in line:
-                    success_count += 1
-                elif 'CRASH' in line:
-                    crash_count += 1
+        log_info_path = os.path.join(Q_SOURCE_DIR, 'LogInfo.txt')
+        if os.path.exists(log_info_path):
+            with open(log_info_path, 'r') as f:
+                for line in f:
+                    if 'GOAL REACHED' in line:
+                        success_count += 1
+                    elif 'CRASH' in line:
+                        crash_count += 1
+        else:
+            print("LogInfo.txt not found. Historical success/crash counts start at zero.")
     else:
         # Initialize new training
         T = T_INIT
