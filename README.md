@@ -10,6 +10,8 @@ A Q-learning agent learns a navigation policy through interaction with its envir
 
 The objective is to develop an autonomous navigation strategy without relying on a pre-built map or a predefined path.
 
+The link to the Demo of the project can be found here : https://www.youtube.com/watch?v=Yq0gb6p8PYk&t=4s
+
 ## System Architecture
 
 The navigation system consists of the following main components:
