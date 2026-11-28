@@ -252,7 +252,7 @@ https://github.com/lukovicaleksa/autonomous-driving-turtlebot-with-reinforcement
 
 The original codebase has been modified and extended during my MSc research.
 
-The original author and their contributions are acknowledged. This repository is currently private while permission and licensing considerations for redistribution of the inherited code are being clarified.
+<!-- The original author and their contributions are acknowledged. This repository is currently private while permission and licensing considerations for redistribution of the inherited code are being clarified. -->
 
 <!--
 ## Project Status
