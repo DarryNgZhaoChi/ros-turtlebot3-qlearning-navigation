@@ -254,8 +254,10 @@ The original codebase has been modified and extended during my MSc research.
 
 The original author and their contributions are acknowledged. This repository is currently private while permission and licensing considerations for redistribution of the inherited code are being clarified.
 
+<--
 ## Project Status
 
 This repository is maintained as a private development and backup copy.
 
 Public redistribution is not currently authorised. No independent licence is granted by this repository.
+-->
